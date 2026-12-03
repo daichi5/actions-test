@@ -1,0 +1,15 @@
+name: env-pattern-test
+on:
+  push:
+    tags: ['**']
+jobs:
+  prd:
+    runs-on: ubuntu-latest
+    environment: prd-test
+    steps:
+      - run: echo "prd-test allowed for $GITHUB_REF"
+  stg:
+    runs-on: ubuntu-latest
+    environment: stg-test
+    steps:
+      - run: echo "stg-test allowed for $GITHUB_REF"
